@@ -4,10 +4,10 @@ import (
 	"path/filepath"
 	"testing"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/config"
-	"reasonix/internal/skill"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/config"
+	"poseidonix/internal/skill"
+	"poseidonix/internal/tool"
 )
 
 func TestSubagentModelRefUsesConfiguredDefault(t *testing.T) {

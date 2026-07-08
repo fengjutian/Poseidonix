@@ -7,14 +7,14 @@ import (
 	"os"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/boot"
-	"reasonix/internal/config"
-	"reasonix/internal/event"
-	"reasonix/internal/sandbox"
-	"reasonix/internal/skill"
-	"reasonix/internal/tool"
-	"reasonix/internal/tool/builtin"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/boot"
+	"poseidonix/internal/config"
+	"poseidonix/internal/event"
+	"poseidonix/internal/sandbox"
+	"poseidonix/internal/skill"
+	"poseidonix/internal/tool"
+	"poseidonix/internal/tool/builtin"
 )
 
 func reviewCommand(args []string) int {
@@ -112,7 +112,7 @@ func buildReviewSubagentRegistry(reviewSk skill.Skill, cfg *config.Config) *tool
 		}
 	}
 	// Keep review bash unconfined as before (read-oriented skill), but attach
-	// the session-data guard so commands touching Reasonix's own state warn the
+	// the session-data guard so commands touching poseidonix's own state warn the
 	// same way the boot-assembled bash does.
 	if _, ok := parentReg.Get("bash"); ok {
 		guard := builtin.NewSessionDataGuard(config.MemoryUserDir(), cfg.AllowWriteRoots())

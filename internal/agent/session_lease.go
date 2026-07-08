@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"reasonix/internal/fileutil"
-	"reasonix/internal/store"
+	"poseidonix/internal/fileutil"
+	"poseidonix/internal/store"
 )
 
 var ErrSessionLeaseHeld = errors.New("session lease held by another runtime")

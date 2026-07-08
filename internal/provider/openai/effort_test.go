@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/provider"
+	"poseidonix/internal/provider"
 )
 
 func newClient(t *testing.T, baseURL, effort string) *client {

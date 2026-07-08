@@ -1,15 +1,15 @@
-// Command reasonix is a config- and plugin-driven coding agent CLI.
+// Command poseidonix is a config- and plugin-driven coding agent CLI.
 package main
 
 import (
 	"os"
 
-	"reasonix/internal/cli"
+	"poseidonix/internal/cli"
 
 	// Blank imports wire compile-time built-ins into their registries.
-	_ "reasonix/internal/provider/anthropic"
-	_ "reasonix/internal/provider/openai"
-	_ "reasonix/internal/tool/builtin"
+	_ "poseidonix/internal/provider/anthropic"
+	_ "poseidonix/internal/provider/openai"
+	_ "poseidonix/internal/tool/builtin"
 )
 
 // version is injected at build time via -ldflags "-X main.version=...".

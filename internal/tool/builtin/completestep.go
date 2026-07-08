@@ -7,10 +7,10 @@ import (
 	"strconv"
 	"strings"
 
-	"reasonix/internal/evidence"
-	"reasonix/internal/instruction"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/evidence"
+	"poseidonix/internal/instruction"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 func init() { tool.RegisterBuiltin(completeStep{}) }

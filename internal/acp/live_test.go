@@ -18,11 +18,11 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/control"
-	"reasonix/internal/provider"
-	_ "reasonix/internal/provider/openai" // registers the "openai" provider kind
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/control"
+	"poseidonix/internal/provider"
+	_ "poseidonix/internal/provider/openai" // registers the "openai" provider kind
+	"poseidonix/internal/tool"
 )
 
 type liveFactory struct{ prov provider.Provider }

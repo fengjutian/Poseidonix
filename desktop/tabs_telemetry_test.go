@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/control"
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/control"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 type usageProvider struct {

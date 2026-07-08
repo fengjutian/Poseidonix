@@ -7,11 +7,11 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/event"
-	"reasonix/internal/permission"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/event"
+	"poseidonix/internal/permission"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 type recordingWriter struct {

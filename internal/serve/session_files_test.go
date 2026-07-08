@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
-	"reasonix/internal/store"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/store"
 )
 
 func TestRemoveSessionFilesSweepsEventLogAndSidecars(t *testing.T) {

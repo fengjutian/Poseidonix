@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"reasonix/internal/hook"
+	"poseidonix/internal/hook"
 )
 
 type HookConfigView struct {

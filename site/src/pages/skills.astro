@@ -2,18 +2,18 @@
 import Base from '../layouts/Base.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const repo = 'https://github.com/esengine/DeepSeek-Reasonix';
-const desc = "Browse, publish, and install community skills and MCP servers for Reasonix. One command to add any capability to your agent — install_source does the rest, SSRF-guarded and risk-rated.";
+const repo = 'https://github.com/esengine/DeepSeek-poseidonix';
+const desc = "Browse, publish, and install community skills and MCP servers for poseidonix. One command to add any capability to your agent — install_source does the rest, SSRF-guarded and risk-rated.";
 ---
 <Base
-  title="Reasonix — Skills & MCP registry"
-  titleEn="Reasonix — Skills & MCP registry"
-  titleZh="Reasonix — 技能与 MCP 市场"
+  title="poseidonix — Skills & MCP registry"
+  titleEn="poseidonix — Skills & MCP registry"
+  titleZh="poseidonix — 技能与 MCP 市场"
   description={desc}>
 
   <header class="nav">
     <div class="nav-inner">
-      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="Reasonix logo" /><span>Reasonix</span></a>
+      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="poseidonix logo" /><span>poseidonix</span></a>
       <nav class="nav-links">
         <a href={`${base}/#features`}><span class="l-en">Features</span><span class="l-zh">特性</span></a>
         <a href={`${base}/skills/`} class="here"><span class="l-en">Skills</span><span class="l-zh">技能市场</span></a>
@@ -71,7 +71,7 @@ const desc = "Browse, publish, and install community skills and MCP servers for 
         <div id="reg-offline" class="reg-state" hidden>
           <h3><span class="l-en">Registry is launching soon.</span><span class="l-zh">市场即将上线。</span></h3>
           <p><span class="l-en">The registry service isn't reachable yet. Sign in to get a handle ready — your packages will be namespaced to it.</span><span class="l-zh">市场服务暂时还连不上。先登录占好你的 handle——你的包会以它作命名空间。</span></p>
-          <a class="btn btn-dark" href="https://id.reasonix.io"><span class="l-en">Sign in at id.reasonix.io</span><span class="l-zh">前往 id.reasonix.io 登录</span></a>
+          <a class="btn btn-dark" href="https://id.poseidonix.io"><span class="l-en">Sign in at id.poseidonix.io</span><span class="l-zh">前往 id.poseidonix.io 登录</span></a>
         </div>
       </div>
 
@@ -144,13 +144,13 @@ const desc = "Browse, publish, and install community skills and MCP servers for 
 
   <footer>
     <div class="foot-inner">
-      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="Reasonix logo" /><span>Reasonix</span></a>
-      <span><span class="l-en">© 2026 Reasonix · MIT licensed · built to be left running.</span><span class="l-zh">© 2026 Reasonix · MIT 许可 · 为常驻运行而生。</span></span>
+      <a class="brand" href={`${base}/`}><img src={`${base}/logo.svg`} alt="poseidonix logo" /><span>poseidonix</span></a>
+      <span><span class="l-en">© 2026 poseidonix · MIT licensed · built to be left running.</span><span class="l-zh">© 2026 poseidonix · MIT 许可 · 为常驻运行而生。</span></span>
       <nav class="foot-links">
         <a href={repo}>GitHub</a>
         <a href={`${base}/`}><span class="l-en">Home</span><span class="l-zh">首页</span></a>
         <a href={`${base}/docs/`}><span class="l-en">Docs</span><span class="l-zh">文档</span></a>
-        <a href="https://id.reasonix.io"><span class="l-en">Sign in</span><span class="l-zh">登录</span></a>
+        <a href="https://id.poseidonix.io"><span class="l-en">Sign in</span><span class="l-zh">登录</span></a>
       </nav>
     </div>
   </footer>
@@ -309,7 +309,7 @@ const desc = "Browse, publish, and install community skills and MCP servers for 
 
   <script>
     import { currentAccount, accountLogout } from '../scripts/auth.js';
-    const REGISTRY = import.meta.env.PUBLIC_REGISTRY_ORIGIN || 'https://crash.reasonix.io';
+    const REGISTRY = import.meta.env.PUBLIC_REGISTRY_ORIGIN || 'https://crash.poseidonix.io';
     const state = { kind: 'all', sort: 'new', q: '' };
     let currentUser = null;
 
@@ -339,7 +339,7 @@ const desc = "Browse, publish, and install community skills and MCP servers for 
         <div class="pkg-sum">${esc(p.summary) || '<span style="color:var(--ink-3)">No summary.</span>'}</div>
         ${tags ? `<div class="pkg-tags">${tags}</div>` : ''}
         <div class="pkg-foot">
-          <span class="pkg-install" title="Install source — give it to Reasonix"><code>${esc(p.source)}</code><button data-copy="${esc(p.source)}" data-slug="${esc(p.handle)}/${esc(p.name)}">Copy</button></span>
+          <span class="pkg-install" title="Install source — give it to poseidonix"><code>${esc(p.source)}</code><button data-copy="${esc(p.source)}" data-slug="${esc(p.handle)}/${esc(p.name)}">Copy</button></span>
         </div>
         <div class="pkg-meta">↓ ${p.installCount || 0} installs · v${esc(p.latestVersion) || '—'}${repo}</div>
       </article>`;

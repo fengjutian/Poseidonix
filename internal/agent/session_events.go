@@ -10,9 +10,9 @@ import (
 	"path/filepath"
 	"time"
 
-	"reasonix/internal/fileutil"
-	"reasonix/internal/provider"
-	"reasonix/internal/store"
+	"poseidonix/internal/fileutil"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/store"
 )
 
 const (

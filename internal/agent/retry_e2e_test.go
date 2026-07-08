@@ -9,10 +9,10 @@ import (
 	"sync"
 	"testing"
 
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
-	"reasonix/internal/provider/openai"
-	"reasonix/internal/tool"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/provider/openai"
+	"poseidonix/internal/tool"
 )
 
 type recordSink struct {

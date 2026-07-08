@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
 )
 
 type promptResumeCtrl struct {

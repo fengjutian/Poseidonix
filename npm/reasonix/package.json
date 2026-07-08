@@ -1,24 +1,24 @@
 {
-  "name": "reasonix",
+  "name": "poseidonix",
   "version": "0.0.0",
   "description": "Cache-first DeepSeek coding agent for the terminal.",
   "bin": {
-    "reasonix": "bin/reasonix.js"
+    "poseidonix": "bin/poseidonix.js"
   },
   "files": [
-    "bin/reasonix.js"
+    "bin/poseidonix.js"
   ],
   "engines": {
     "node": ">=18"
   },
   "license": "MIT",
-  "homepage": "https://github.com/esengine/DeepSeek-Reasonix#readme",
+  "homepage": "https://github.com/esengine/DeepSeek-poseidonix#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/esengine/DeepSeek-Reasonix.git"
+    "url": "git+https://github.com/esengine/DeepSeek-poseidonix.git"
   },
   "bugs": {
-    "url": "https://github.com/esengine/DeepSeek-Reasonix/issues"
+    "url": "https://github.com/esengine/DeepSeek-poseidonix/issues"
   },
   "keywords": [
     "deepseek",
@@ -29,11 +29,11 @@
     "tui"
   ],
   "optionalDependencies": {
-    "@reasonix/cli-darwin-arm64": "0.0.0",
-    "@reasonix/cli-darwin-x64": "0.0.0",
-    "@reasonix/cli-linux-arm64": "0.0.0",
-    "@reasonix/cli-linux-x64": "0.0.0",
-    "@reasonix/cli-win32-arm64": "0.0.0",
-    "@reasonix/cli-win32-x64": "0.0.0"
+    "@poseidonix/cli-darwin-arm64": "0.0.0",
+    "@poseidonix/cli-darwin-x64": "0.0.0",
+    "@poseidonix/cli-linux-arm64": "0.0.0",
+    "@poseidonix/cli-linux-x64": "0.0.0",
+    "@poseidonix/cli-win32-arm64": "0.0.0",
+    "@poseidonix/cli-win32-x64": "0.0.0"
   }
 }

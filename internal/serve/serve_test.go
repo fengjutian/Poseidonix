@@ -12,12 +12,12 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/config"
-	"reasonix/internal/control"
-	"reasonix/internal/eventwire"
-	"reasonix/internal/jobs"
-	"reasonix/internal/provider"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/config"
+	"poseidonix/internal/control"
+	"poseidonix/internal/eventwire"
+	"poseidonix/internal/jobs"
+	"poseidonix/internal/provider"
 )
 
 // fakeRunner stands in for an agent.Runner: it records the composed input and

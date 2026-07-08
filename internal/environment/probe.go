@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/proc"
-	"reasonix/internal/shellparse"
+	"poseidonix/internal/proc"
+	"poseidonix/internal/shellparse"
 )
 
 const ProbeTimeout = 2 * time.Second

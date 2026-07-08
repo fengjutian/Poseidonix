@@ -6,9 +6,9 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 func TestAnchorEditRequiresReadAfterSameTurnWrite(t *testing.T) {

@@ -7,8 +7,8 @@ import (
 	"time"
 	"unicode/utf8"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/nilutil"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/nilutil"
 )
 
 const (

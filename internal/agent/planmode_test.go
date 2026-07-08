@@ -3,13 +3,13 @@ package agent
 import (
 	"context"
 	"encoding/json"
-	"reasonix/internal/event"
+	"poseidonix/internal/event"
 	"strings"
 	"testing"
 
-	"reasonix/internal/planmode"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/planmode"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 // planSafeTool wraps fakeTool to self-report a plan-mode stance, mimicking a

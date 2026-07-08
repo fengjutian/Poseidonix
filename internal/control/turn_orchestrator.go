@@ -6,11 +6,11 @@ import (
 	"errors"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/autoresearch"
-	"reasonix/internal/event"
-	"reasonix/internal/evidence"
-	"reasonix/internal/jobs"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/autoresearch"
+	"poseidonix/internal/event"
+	"poseidonix/internal/evidence"
+	"poseidonix/internal/jobs"
 )
 
 // turnOrchestrator owns foreground turn execution while Controller keeps the

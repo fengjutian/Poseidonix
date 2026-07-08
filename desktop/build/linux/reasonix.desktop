@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Reasonix
-Comment=Reasonix desktop — a Wails shell around the Go kernel
-Exec=reasonix-desktop
-Icon=reasonix-desktop
+Name=poseidonix
+Comment=poseidonix desktop — a Wails shell around the Go kernel
+Exec=poseidonix-desktop
+Icon=poseidonix-desktop
 Categories=Development;Utility;
 Terminal=false
-StartupWMClass=reasonix-desktop
+StartupWMClass=poseidonix-desktop

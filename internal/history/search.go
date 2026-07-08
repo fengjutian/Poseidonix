@@ -9,10 +9,10 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
-	"reasonix/internal/retrieval"
-	"reasonix/internal/store"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/retrieval"
+	"poseidonix/internal/store"
 )
 
 // Kind identifies the part of a saved message indexed for retrieval.

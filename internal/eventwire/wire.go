@@ -2,8 +2,8 @@
 package eventwire
 
 import (
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
 )
 
 // Event is the JSON-friendly form shared by event frontends.

@@ -6,8 +6,8 @@ import (
 
 	"github.com/charmbracelet/x/ansi"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/control"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/control"
 )
 
 func (m *chatTUI) showBranchTree() {

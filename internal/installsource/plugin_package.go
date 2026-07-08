@@ -9,7 +9,7 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/pluginpkg"
+	"poseidonix/internal/pluginpkg"
 )
 
 func (t *installSourceTool) localPluginPackageAction(req request, root string) (action, []string, error) {
@@ -34,7 +34,7 @@ func (t *installSourceTool) planGitHubPluginPackage(ctx context.Context, req req
 				warnings = append(warnings, fmt.Sprintf("%s: %s", rawURL, err.Error()))
 				continue
 			}
-			tmp, err := os.MkdirTemp("", "reasonix-plugin-plan-*")
+			tmp, err := os.MkdirTemp("", "poseidonix-plugin-plan-*")
 			if err != nil {
 				return nil, warnings, err
 			}
@@ -73,8 +73,8 @@ func (t *installSourceTool) pluginPackageAction(req request, pkg pluginpkg.Packa
 		name = pkg.Manifest.Name
 	}
 	root := ""
-	if t.reasonixHome != "" {
-		root = pluginpkg.InstallRoot(t.reasonixHome, name)
+	if t.poseidonixHome != "" {
+		root = pluginpkg.InstallRoot(t.poseidonixHome, name)
 	}
 	skills, hooks, mcp := pkg.CapabilityCounts()
 	a := action{
@@ -85,7 +85,7 @@ func (t *installSourceTool) pluginPackageAction(req request, pkg pluginpkg.Packa
 		Target:       root,
 		Scope:        "global",
 		Mode:         modeForPlugin(req.Mode),
-		ConfigPath:   pluginpkg.StatePath(t.reasonixHome),
+		ConfigPath:   pluginpkg.StatePath(t.poseidonixHome),
 		Skills:       pkg.Manifest.Skills,
 		SkillCount:   skills,
 		HookCount:    hooks,
@@ -99,7 +99,7 @@ func (t *installSourceTool) pluginPackageAction(req request, pkg pluginpkg.Packa
 		a.RiskReasons = append(a.RiskReasons, "links a plugin package from a mutable local directory")
 	}
 	if hooks > 0 {
-		a.RiskReasons = append(a.RiskReasons, "registers shell hooks that execute during Reasonix sessions")
+		a.RiskReasons = append(a.RiskReasons, "registers shell hooks that execute during poseidonix sessions")
 	}
 	if mcp > 0 {
 		a.RiskReasons = append(a.RiskReasons, "adds MCP servers that can change provider-visible tool schemas")
@@ -116,13 +116,13 @@ func modeForPlugin(mode string) string {
 }
 
 func (t *installSourceTool) applyInstallPluginPackage(ctx context.Context, req request, act *action) error {
-	if t.reasonixHome == "" {
-		return newErr(ErrSourceUnreadable, "plugin install requires a Reasonix home directory")
+	if t.poseidonixHome == "" {
+		return newErr(ErrSourceUnreadable, "plugin install requires a poseidonix home directory")
 	}
 	if !pluginpkg.IsValidName(act.Name) {
 		return newErr(ErrInvalidManifest, "invalid plugin name %q", act.Name)
 	}
-	target := pluginpkg.InstallRoot(t.reasonixHome, act.Name)
+	target := pluginpkg.InstallRoot(t.poseidonixHome, act.Name)
 	sourceRoot, cleanup, err := t.preparePluginSource(ctx, act.Source, act.Mode)
 	if err != nil {
 		return err
@@ -151,7 +151,7 @@ func (t *installSourceTool) applyInstallPluginPackage(ctx context.Context, req r
 	installed := pluginpkg.InstalledPlugin{
 		Name:         act.Name,
 		Source:       act.Source,
-		Root:         pluginpkg.RelativeRoot(t.reasonixHome, target),
+		Root:         pluginpkg.RelativeRoot(t.poseidonixHome, target),
 		Version:      pkg.Manifest.Version,
 		Description:  pkg.Manifest.Description,
 		ManifestKind: pkg.ManifestKind,
@@ -160,7 +160,7 @@ func (t *installSourceTool) applyInstallPluginPackage(ctx context.Context, req r
 	if act.Mode == "link" {
 		installed.Root = sourceRoot
 	}
-	if err := pluginpkg.Upsert(t.reasonixHome, installed); err != nil {
+	if err := pluginpkg.Upsert(t.poseidonixHome, installed); err != nil {
 		return err
 	}
 	act.Target = target
@@ -180,7 +180,7 @@ func (t *installSourceTool) preparePluginSource(ctx context.Context, source, mod
 		if !ok {
 			return "", func() {}, newErr(ErrUnsupportedKind, "plugin URL %q is not a GitHub repository", source)
 		}
-		tmp, err := os.MkdirTemp("", "reasonix-plugin-*")
+		tmp, err := os.MkdirTemp("", "poseidonix-plugin-*")
 		if err != nil {
 			return "", func() {}, err
 		}
@@ -239,11 +239,11 @@ func replaceSymlink(target, sourceRoot string, replace bool) error {
 }
 
 func (t *installSourceTool) applyRemovePluginPackage(_ request, act *action) error {
-	installed, ok, err := pluginpkg.Remove(t.reasonixHome, act.Name)
+	installed, ok, err := pluginpkg.Remove(t.poseidonixHome, act.Name)
 	if err != nil || !ok {
 		return err
 	}
-	root := pluginpkg.ResolveRoot(t.reasonixHome, installed.Root)
+	root := pluginpkg.ResolveRoot(t.poseidonixHome, installed.Root)
 	if t.onDisconnect != nil {
 		if pkg, _, err := pluginpkg.ParseDir(root); err == nil {
 			names := make([]string, 0, len(pkg.Manifest.MCPServers))
@@ -256,7 +256,7 @@ func (t *installSourceTool) applyRemovePluginPackage(_ request, act *action) err
 			}
 		}
 	}
-	pluginsDir := pluginpkg.PluginsDir(t.reasonixHome)
+	pluginsDir := pluginpkg.PluginsDir(t.poseidonixHome)
 	if rel, err := filepath.Rel(pluginsDir, root); err == nil && rel != "." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && rel != ".." {
 		if err := os.RemoveAll(root); err != nil {
 			return err

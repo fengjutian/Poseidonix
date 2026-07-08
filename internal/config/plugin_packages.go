@@ -6,22 +6,22 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/pluginpkg"
+	"poseidonix/internal/pluginpkg"
 )
 
 // mergeInstalledPluginPackages overlays enabled plugin package capabilities onto
 // the in-memory config. It never writes config.toml: plugin package state lives
-// in <Reasonix home>/plugin-packages.json so uninstall/disable can remove the
+// in <poseidonix home>/plugin-packages.json so uninstall/disable can remove the
 // entire bundle without editing user-authored config.
 func mergeInstalledPluginPackages(cfg *Config, root string) []string {
 	if cfg == nil {
 		return nil
 	}
-	reasonixHome := ReasonixHomeDir()
-	if strings.TrimSpace(reasonixHome) == "" {
+	poseidonixHome := poseidonixHomeDir()
+	if strings.TrimSpace(poseidonixHome) == "" {
 		return nil
 	}
-	installed, warnings := pluginpkg.LoadInstalled(reasonixHome)
+	installed, warnings := pluginpkg.LoadInstalled(poseidonixHome)
 	sort.SliceStable(installed, func(i, j int) bool {
 		return installed[i].Installed.Name < installed[j].Installed.Name
 	})
@@ -70,10 +70,10 @@ func pluginPackageEnv(installed pluginpkg.InstalledPlugin, root string, env map[
 	if out == nil {
 		out = map[string]string{}
 	}
-	out["REASONIX_PLUGIN_ROOT"] = root
-	out["REASONIX_PLUGIN_NAME"] = installed.Name
+	out["poseidonix_PLUGIN_ROOT"] = root
+	out["poseidonix_PLUGIN_NAME"] = installed.Name
 	if installed.Version != "" {
-		out["REASONIX_PLUGIN_VERSION"] = installed.Version
+		out["poseidonix_PLUGIN_VERSION"] = installed.Version
 	}
 	return out
 }

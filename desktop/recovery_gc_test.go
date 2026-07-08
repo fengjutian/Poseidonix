@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
 )
 
 // forkCoveredRecoveryBranch builds the reclaimable shape in dir: a conflict

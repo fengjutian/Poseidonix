@@ -12,11 +12,11 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"reasonix/internal/config"
-	"reasonix/internal/control"
-	"reasonix/internal/mcpdiag"
-	"reasonix/internal/plugin"
-	"reasonix/internal/shellparse"
+	"poseidonix/internal/config"
+	"poseidonix/internal/control"
+	"poseidonix/internal/mcpdiag"
+	"poseidonix/internal/plugin"
+	"poseidonix/internal/shellparse"
 )
 
 func (m chatTUI) applyMCPAction(v mcpServerView, action mcpAction) (tea.Model, tea.Cmd) {
@@ -310,7 +310,7 @@ func mcpConfigLocation() string {
 	if path := config.UserConfigPath(); path != "" {
 		return path
 	}
-	return "reasonix.toml"
+	return "poseidonix.toml"
 }
 
 type mcpEditConfigLaunch struct {

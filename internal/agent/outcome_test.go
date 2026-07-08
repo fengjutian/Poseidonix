@@ -4,9 +4,9 @@ import (
 	"context"
 	"testing"
 
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 // TestFailedCallsSurfaceError guards the bug where a failed tool call (an unknown

@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/i18n"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/i18n"
 )
 
 // runRenameCommand handles "/rename": with no argument it shows usage;

@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/event"
-	"reasonix/internal/jobs"
-	"reasonix/internal/sandbox"
+	"poseidonix/internal/event"
+	"poseidonix/internal/jobs"
+	"poseidonix/internal/sandbox"
 )
 
 // A foreground bash command keeps the Windows sandbox's short lock wait so a

@@ -6,7 +6,7 @@ import (
 	"errors"
 	"os"
 
-	"reasonix/internal/store"
+	"poseidonix/internal/store"
 
 	"golang.org/x/sys/unix"
 )

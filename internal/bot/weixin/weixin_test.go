@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/bot"
-	"reasonix/internal/config"
+	"poseidonix/internal/bot"
+	"poseidonix/internal/config"
 )
 
 func TestStartReturnsMissingToken(t *testing.T) {

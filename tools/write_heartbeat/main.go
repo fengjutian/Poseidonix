@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"reasonix/internal/config"
+	"poseidonix/internal/config"
 )
 
 type Task struct {

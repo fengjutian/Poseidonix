@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"reasonix/internal/diff"
-	"reasonix/internal/tool"
+	"poseidonix/internal/diff"
+	"poseidonix/internal/tool"
 )
 
 func init() { tool.RegisterBuiltin(deleteRange{}) }

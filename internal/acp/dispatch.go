@@ -9,10 +9,10 @@ import (
 	"sync"
 	"unicode/utf8"
 
-	"reasonix/internal/control"
-	"reasonix/internal/event"
-	"reasonix/internal/permission"
-	"reasonix/internal/provider"
+	"poseidonix/internal/control"
+	"poseidonix/internal/event"
+	"poseidonix/internal/permission"
+	"poseidonix/internal/provider"
 )
 
 // notifier is the slice of Conn the dispatch sink depends on: it pushes

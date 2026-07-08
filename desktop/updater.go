@@ -24,9 +24,9 @@ import (
 	"github.com/minio/selfupdate"
 	"golang.org/x/mod/semver"
 
-	"reasonix/desktop/internal/update"
-	"reasonix/internal/config"
-	"reasonix/internal/netclient"
+	"poseidonix/desktop/internal/update"
+	"poseidonix/internal/config"
+	"poseidonix/internal/netclient"
 )
 
 // updater.go is the transport-free core of the desktop auto-updater: manifest
@@ -41,21 +41,21 @@ import (
 // avoids GitHub's repository-wide /releases/latest shortcut so the app is not
 // coupled to GitHub's homepage badge semantics.
 const (
-	r2Base             = "https://dl.reasonix.io"
-	releaseGatewayBase = "https://crash.reasonix.io/v1/desktop/releases"
-	downloadPageURL    = "https://reasonix.io/#start"
+	r2Base             = "https://dl.poseidonix.io"
+	releaseGatewayBase = "https://crash.poseidonix.io/v1/desktop/releases"
+	downloadPageURL    = "https://poseidonix.io/#start"
 	httpTimeout        = 15 * time.Second
 )
 
 // githubManifestFallback is the stable channel's last-resort manifest source.
-// dl.reasonix.io and crash.reasonix.io share one Cloudflare zone, so bot
+// dl.poseidonix.io and crash.poseidonix.io share one Cloudflare zone, so bot
 // protection that 403s a user's egress IP takes out both first-party endpoints
 // at once (#6005); GitHub is separate infrastructure. Stable desktop releases
 // own the repo-wide latest badge and publish latest.json directly, while
 // release.yml also keeps a desktop-manifest mirror attached to stable CLI
 // releases for older publishing windows. Canary has no GitHub release, so its
 // chain stays two-deep.
-const githubManifestFallback = "https://github.com/esengine/DeepSeek-Reasonix/releases/latest/download/latest.json"
+const githubManifestFallback = "https://github.com/esengine/DeepSeek-poseidonix/releases/latest/download/latest.json"
 
 // manifestEndpoints returns the manifest URLs for the running build's channel,
 // in the order fetchManifest tries them.
@@ -78,7 +78,7 @@ func manifestEndpoints() []string {
 // lets the release edge allowlist updater requests and makes them attributable
 // in server logs.
 func updaterUserAgent() string {
-	return fmt.Sprintf("Reasonix-Updater/%s (%s/%s; %s)", version, runtime.GOOS, runtime.GOARCH, channel)
+	return fmt.Sprintf("poseidonix-Updater/%s (%s/%s; %s)", version, runtime.GOOS, runtime.GOARCH, channel)
 }
 
 // downloadPage is the human-facing releases page shown when self-update is
@@ -243,7 +243,7 @@ func defaultUpdateCacheBaseDir() (string, error) {
 	if err != nil {
 		base = os.TempDir()
 	}
-	return filepath.Join(base, "Reasonix", "updates"), nil
+	return filepath.Join(base, "poseidonix", "updates"), nil
 }
 
 func updateCacheDir() (string, error) {
@@ -272,7 +272,7 @@ func assetFileName(asset update.Asset, version string) string {
 		}
 	}
 	clean := strings.NewReplacer("/", "-", "\\", "-", ":", "-", " ", "-").Replace(version)
-	return "Reasonix-" + clean + "-" + update.CurrentPlatform() + ".update"
+	return "poseidonix-" + clean + "-" + update.CurrentPlatform() + ".update"
 }
 
 func writeAtomic(path string, data []byte, mode os.FileMode) error {
@@ -591,7 +591,7 @@ func extractBinary(targz []byte, name string) ([]byte, error) {
 // applyLinux replaces the running binary with the one inside the downloaded
 // tar.gz; the caller relaunches afterwards.
 func applyLinux(targz []byte) error {
-	bin, err := extractBinary(targz, "reasonix-desktop")
+	bin, err := extractBinary(targz, "poseidonix-desktop")
 	if err != nil {
 		return err
 	}

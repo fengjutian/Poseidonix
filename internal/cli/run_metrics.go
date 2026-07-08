@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"os"
 
-	"reasonix/internal/event"
-	"reasonix/internal/evidence"
+	"poseidonix/internal/event"
+	"poseidonix/internal/evidence"
 )
 
 // RunMetrics is the machine-readable token/cache/cost summary `run --metrics`
@@ -46,7 +46,7 @@ type RunMetrics struct {
 }
 
 // RunMemoryCompilerMetrics is a content-free per-turn Memory v5 snapshot in
-// `reasonix run --metrics`. It mirrors the event payload's counts and estimated
+// `poseidonix run --metrics`. It mirrors the event payload's counts and estimated
 // token sizes without carrying memory text, prompts, tool output, paths, or IDs.
 type RunMemoryCompilerMetrics struct {
 	Injected         bool `json:"injected"`

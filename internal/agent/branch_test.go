@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/provider"
+	"poseidonix/internal/provider"
 )
 
 func TestBranchMetaRoundTripAndList(t *testing.T) {

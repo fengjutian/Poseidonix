@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/config"
-	"reasonix/internal/skill"
+	"poseidonix/internal/config"
+	"poseidonix/internal/skill"
 )
 
 func TestBuildReviewTask(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/winsandbox"
+	"poseidonix/internal/winsandbox"
 )
 
 func TestWindowsCommandWrapsWithHelper(t *testing.T) {
@@ -73,7 +73,7 @@ func TestConvertWindowsSandboxSpec(t *testing.T) {
 		Network:         true,
 	}
 	got := convertWindowsSandboxSpec(spec, true)
-	if !got.Writable || !got.Network || got.TempPrefix != "reasonix-sandbox-" {
+	if !got.Writable || !got.Network || got.TempPrefix != "poseidonix-sandbox-" {
 		t.Fatalf("converted flags = %+v", got)
 	}
 	if len(got.WritableRoots) != 1 || got.WritableRoots[0] != spec.WriteRoots[0] {
@@ -86,7 +86,7 @@ func TestConvertWindowsSandboxSpec(t *testing.T) {
 	got.WritableRoots[0] = `C:\mutated`
 	got.ForbidReadRoots[0] = `C:\mutated`
 	if spec.WriteRoots[0] == got.WritableRoots[0] || spec.ForbidReadRoots[0] == got.ForbidReadRoots[0] {
-		t.Fatal("converted spec should not alias Reasonix slices")
+		t.Fatal("converted spec should not alias poseidonix slices")
 	}
 }
 

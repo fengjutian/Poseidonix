@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/control"
-	"reasonix/internal/proc"
+	"poseidonix/internal/control"
+	"poseidonix/internal/proc"
 )
 
 type gitStatusEntry struct {

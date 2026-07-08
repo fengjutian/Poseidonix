@@ -8,10 +8,10 @@ import (
 	"strings"
 	"sync"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/planmode"
-	"reasonix/internal/plugin"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/planmode"
+	"poseidonix/internal/plugin"
+	"poseidonix/internal/tool"
 )
 
 const (

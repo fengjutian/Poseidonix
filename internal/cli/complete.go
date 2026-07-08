@@ -9,10 +9,10 @@ import (
 
 	"charm.land/lipgloss/v2"
 
-	"reasonix/internal/control"
-	"reasonix/internal/fileref"
-	"reasonix/internal/i18n"
-	"reasonix/internal/skill"
+	"poseidonix/internal/control"
+	"poseidonix/internal/fileref"
+	"poseidonix/internal/i18n"
+	"poseidonix/internal/skill"
 )
 
 // compKind distinguishes the two completion menus.

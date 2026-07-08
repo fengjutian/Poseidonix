@@ -12,12 +12,12 @@ import (
 	"strings"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
-	_ "reasonix/internal/provider/openai"
-	"reasonix/internal/tool"
-	"reasonix/internal/tool/builtin"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
+	_ "poseidonix/internal/provider/openai"
+	"poseidonix/internal/tool"
+	"poseidonix/internal/tool/builtin"
 )
 
 const (

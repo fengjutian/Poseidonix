@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/agent"
+	"poseidonix/internal/agent"
 )
 
 func TestRenameSessionUpdatesCustomTitle(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/tool"
+	"poseidonix/internal/tool"
 )
 
 func TestCanonicalizeSchemaStable(t *testing.T) {

@@ -8,8 +8,8 @@ import (
 
 func singleInstanceLock(app *App) *options.SingleInstanceLock {
 	// Allow contributors to run a dev build alongside the installed app.
-	// Set REASONIX_DEV=1 to skip the single-instance lock.
-	if os.Getenv("REASONIX_DEV") != "" {
+	// Set poseidonix_DEV=1 to skip the single-instance lock.
+	if os.Getenv("poseidonix_DEV") != "" {
 		return nil
 	}
 	return &options.SingleInstanceLock{

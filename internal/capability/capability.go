@@ -5,8 +5,8 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/skill"
-	"reasonix/internal/tool"
+	"poseidonix/internal/skill"
+	"poseidonix/internal/tool"
 )
 
 type Kind string

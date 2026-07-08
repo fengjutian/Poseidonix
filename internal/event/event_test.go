@@ -4,8 +4,8 @@ import (
 	"sync"
 	"testing"
 
-	"reasonix/internal/evidence"
-	"reasonix/internal/provider"
+	"poseidonix/internal/evidence"
+	"poseidonix/internal/provider"
 )
 
 // --- Kind constants ---

@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/sandbox"
+	"poseidonix/internal/sandbox"
 )
 
 func TestBashForegroundTimeoutConfig(t *testing.T) {

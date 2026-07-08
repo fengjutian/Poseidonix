@@ -1,4 +1,4 @@
-// Package pluginpkg handles installed Reasonix plugin packages.
+// Package pluginpkg handles installed poseidonix plugin packages.
 //
 // Plugin packages are higher-level bundles that can contribute skills, hooks,
 // and MCP servers. They are intentionally parsed into package-local structs so
@@ -16,12 +16,12 @@ import (
 	"strings"
 	"sync"
 
-	"reasonix/internal/fileutil"
-	"reasonix/internal/frontmatter"
+	"poseidonix/internal/fileutil"
+	"poseidonix/internal/frontmatter"
 )
 
 const (
-	NativeManifest = "reasonix-plugin.json"
+	NativeManifest = "poseidonix-plugin.json"
 	CodexManifest  = ".codex-plugin/plugin.json"
 	StateFilename  = "plugin-packages.json"
 
@@ -67,7 +67,7 @@ type MCPServerRef struct {
 	URL       string
 }
 
-// Manifest is the normalized manifest shape used by Reasonix.
+// Manifest is the normalized manifest shape used by poseidonix.
 type Manifest struct {
 	Name        string
 	Version     string
@@ -101,7 +101,7 @@ type MCPServer struct {
 	Tier      string            `json:"tier,omitempty"`
 }
 
-// State is persisted at <Reasonix home>/plugin-packages.json.
+// State is persisted at <poseidonix home>/plugin-packages.json.
 type State struct {
 	Version int               `json:"version"`
 	Plugins []InstalledPlugin `json:"plugins"`
@@ -125,21 +125,21 @@ type InstalledPackage struct {
 
 func IsValidName(name string) bool { return validName.MatchString(strings.TrimSpace(name)) }
 
-func StatePath(reasonixHome string) string {
-	return filepath.Join(reasonixHome, StateFilename)
+func StatePath(poseidonixHome string) string {
+	return filepath.Join(poseidonixHome, StateFilename)
 }
 
-func PluginsDir(reasonixHome string) string {
-	return filepath.Join(reasonixHome, "plugins")
+func PluginsDir(poseidonixHome string) string {
+	return filepath.Join(poseidonixHome, "plugins")
 }
 
-func InstallRoot(reasonixHome, name string) string {
-	return filepath.Join(PluginsDir(reasonixHome), name)
+func InstallRoot(poseidonixHome, name string) string {
+	return filepath.Join(PluginsDir(poseidonixHome), name)
 }
 
-func LoadState(reasonixHome string) (State, error) {
+func LoadState(poseidonixHome string) (State, error) {
 	var st State
-	b, err := os.ReadFile(StatePath(reasonixHome))
+	b, err := os.ReadFile(StatePath(poseidonixHome))
 	if err != nil {
 		if errors.Is(err, os.ErrNotExist) {
 			return State{Version: 1}, nil
@@ -156,7 +156,7 @@ func LoadState(reasonixHome string) (State, error) {
 	return st, nil
 }
 
-func SaveState(reasonixHome string, st State) error {
+func SaveState(poseidonixHome string, st State) error {
 	if st.Version == 0 {
 		st.Version = 1
 	}
@@ -166,40 +166,40 @@ func SaveState(reasonixHome string, st State) error {
 		return err
 	}
 	b = append(b, '\n')
-	return fileutil.AtomicWriteFile(StatePath(reasonixHome), b, 0o644)
+	return fileutil.AtomicWriteFile(StatePath(poseidonixHome), b, 0o644)
 }
 
 // stateMu serialises the read-modify-write of the state file within this
 // process. SaveState writes atomically (tmpfile + rename), so concurrent
 // callers never see a half-written file; this lock additionally prevents two
 // in-process load-modify-save cycles from clobbering each other's edit. It is
-// not a cross-process lock — concurrent Reasonix processes can still race.
+// not a cross-process lock — concurrent poseidonix processes can still race.
 var stateMu sync.Mutex
 
-func Upsert(reasonixHome string, p InstalledPlugin) error {
+func Upsert(poseidonixHome string, p InstalledPlugin) error {
 	if !IsValidName(p.Name) {
 		return fmt.Errorf("invalid plugin name %q", p.Name)
 	}
 	stateMu.Lock()
 	defer stateMu.Unlock()
-	st, err := LoadState(reasonixHome)
+	st, err := LoadState(poseidonixHome)
 	if err != nil {
 		return err
 	}
 	for i := range st.Plugins {
 		if st.Plugins[i].Name == p.Name {
 			st.Plugins[i] = p
-			return SaveState(reasonixHome, st)
+			return SaveState(poseidonixHome, st)
 		}
 	}
 	st.Plugins = append(st.Plugins, p)
-	return SaveState(reasonixHome, st)
+	return SaveState(poseidonixHome, st)
 }
 
-func Remove(reasonixHome, name string) (InstalledPlugin, bool, error) {
+func Remove(poseidonixHome, name string) (InstalledPlugin, bool, error) {
 	stateMu.Lock()
 	defer stateMu.Unlock()
-	st, err := LoadState(reasonixHome)
+	st, err := LoadState(poseidonixHome)
 	if err != nil {
 		return InstalledPlugin{}, false, err
 	}
@@ -208,29 +208,29 @@ func Remove(reasonixHome, name string) (InstalledPlugin, bool, error) {
 			continue
 		}
 		st.Plugins = append(st.Plugins[:i], st.Plugins[i+1:]...)
-		return p, true, SaveState(reasonixHome, st)
+		return p, true, SaveState(poseidonixHome, st)
 	}
 	return InstalledPlugin{}, false, nil
 }
 
-func SetEnabled(reasonixHome, name string, enabled bool) error {
+func SetEnabled(poseidonixHome, name string, enabled bool) error {
 	stateMu.Lock()
 	defer stateMu.Unlock()
-	st, err := LoadState(reasonixHome)
+	st, err := LoadState(poseidonixHome)
 	if err != nil {
 		return err
 	}
 	for i := range st.Plugins {
 		if st.Plugins[i].Name == name {
 			st.Plugins[i].Enabled = enabled
-			return SaveState(reasonixHome, st)
+			return SaveState(poseidonixHome, st)
 		}
 	}
 	return fmt.Errorf("plugin %q is not installed", name)
 }
 
-func LoadInstalled(reasonixHome string) ([]InstalledPackage, []string) {
-	st, err := LoadState(reasonixHome)
+func LoadInstalled(poseidonixHome string) ([]InstalledPackage, []string) {
+	st, err := LoadState(poseidonixHome)
 	if err != nil {
 		return nil, []string{err.Error()}
 	}
@@ -240,7 +240,7 @@ func LoadInstalled(reasonixHome string) ([]InstalledPackage, []string) {
 		if !installed.Enabled {
 			continue
 		}
-		root := ResolveRoot(reasonixHome, installed.Root)
+		root := ResolveRoot(poseidonixHome, installed.Root)
 		pkg, pkgWarnings, err := ParseDir(root)
 		if err != nil {
 			warnings = append(warnings, fmt.Sprintf("%s: %v", installed.Name, err))
@@ -252,15 +252,15 @@ func LoadInstalled(reasonixHome string) ([]InstalledPackage, []string) {
 	return out, warnings
 }
 
-func ResolveRoot(reasonixHome, root string) string {
+func ResolveRoot(poseidonixHome, root string) string {
 	if filepath.IsAbs(root) {
 		return filepath.Clean(root)
 	}
-	return filepath.Join(reasonixHome, filepath.Clean(root))
+	return filepath.Join(poseidonixHome, filepath.Clean(root))
 }
 
-func RelativeRoot(reasonixHome, root string) string {
-	if rel, err := filepath.Rel(reasonixHome, root); err == nil && rel != "." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && rel != ".." {
+func RelativeRoot(poseidonixHome, root string) string {
+	if rel, err := filepath.Rel(poseidonixHome, root); err == nil && rel != "." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && rel != ".." {
 		return filepath.ToSlash(rel)
 	}
 	return filepath.Clean(root)
@@ -312,7 +312,7 @@ func parseNative(path, root string) (Package, []string, error) {
 	if err := validateManifest(root, &manifest); err != nil {
 		return Package{}, warnings, err
 	}
-	return Package{Root: root, ManifestKind: "reasonix", Manifest: manifest}, warnings, nil
+	return Package{Root: root, ManifestKind: "poseidonix", Manifest: manifest}, warnings, nil
 }
 
 func parseCodex(path, root string) (Package, []string, error) {

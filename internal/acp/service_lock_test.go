@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/control"
+	"poseidonix/internal/control"
 )
 
 type snapshotLockProbeController struct {

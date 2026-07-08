@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 const { spawnSync } = require("node:child_process");
 
-const pkg = `@reasonix/cli-${process.platform}-${process.arch}`;
-const exe = `reasonix${process.platform === "win32" ? ".exe" : ""}`;
+const pkg = `@poseidonix/cli-${process.platform}-${process.arch}`;
+const exe = `poseidonix${process.platform === "win32" ? ".exe" : ""}`;
 
 let binary;
 try {
   binary = require.resolve(`${pkg}/bin/${exe}`);
 } catch {
   console.error(
-    `reasonix: no prebuilt binary for ${process.platform}-${process.arch}.\n` +
+    `poseidonix: no prebuilt binary for ${process.platform}-${process.arch}.\n` +
       `Install the matching optional package (${pkg}), or build from source:\n` +
-      `  https://github.com/esengine/DeepSeek-Reasonix`,
+      `  https://github.com/esengine/DeepSeek-poseidonix`,
   );
   process.exit(1);
 }

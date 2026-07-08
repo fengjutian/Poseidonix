@@ -9,9 +9,9 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/bot"
-	"reasonix/internal/botruntime"
-	"reasonix/internal/config"
+	"poseidonix/internal/bot"
+	"poseidonix/internal/botruntime"
+	"poseidonix/internal/config"
 )
 
 type BotRuntimeStatusView struct {

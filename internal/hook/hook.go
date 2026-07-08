@@ -2,8 +2,8 @@
 // PreToolUse / PostToolUse fire around each tool call, PermissionRequest fires
 // before a tool approval prompt is shown, UserPromptSubmit before a turn, Stop
 // after it. Hooks come from settings.json — a project
-// (.reasonix/settings.json, only when the project is trusted) and a global
-// (~/.reasonix/settings.json) file. A hook's exit
+// (.poseidonix/settings.json, only when the project is trusted) and a global
+// (~/.poseidonix/settings.json) file. A hook's exit
 // code is its verdict: 0 = pass, 2 = block (only on the gating events), other =
 // warn. The payload is delivered as JSON on stdin; output is captured (capped)
 // and surfaced to the user. This package only loads, matches, and runs hooks;
@@ -26,9 +26,9 @@ import (
 	"strings"
 	"time"
 
-	"reasonix/internal/config"
-	"reasonix/internal/pluginpkg"
-	"reasonix/internal/proc"
+	"poseidonix/internal/config"
+	"poseidonix/internal/pluginpkg"
+	"poseidonix/internal/proc"
 )
 
 // Event is a point in the agent loop a hook can fire at.
@@ -134,17 +134,17 @@ func (h ResolvedHook) timeout() time.Duration {
 
 // SettingsDirname / SettingsFilename locate a scope's settings.json.
 const (
-	SettingsDirname  = ".reasonix"
+	SettingsDirname  = ".poseidonix"
 	SettingsFilename = "settings.json"
 )
 
-// GlobalSettingsPath is <Reasonix home>/settings.json (homeDir overrides ~ for
+// GlobalSettingsPath is <poseidonix home>/settings.json (homeDir overrides ~ for
 // tests and legacy callers).
 func GlobalSettingsPath(homeDir string) string {
-	return filepath.Join(reasonixHome(homeDir), SettingsFilename)
+	return filepath.Join(poseidonixHome(homeDir), SettingsFilename)
 }
 
-// ProjectSettingsPath is <root>/.reasonix/settings.json.
+// ProjectSettingsPath is <root>/.poseidonix/settings.json.
 func ProjectSettingsPath(projectRoot string) string {
 	return filepath.Join(projectRoot, SettingsDirname, SettingsFilename)
 }
@@ -168,7 +168,7 @@ func Load(opts LoadOptions) []ResolvedHook {
 			appendResolved(&out, s, ScopeProject, p)
 		}
 	}
-	appendPluginHooks(&out, reasonixHome(opts.HomeDir), opts.ProjectRoot)
+	appendPluginHooks(&out, poseidonixHome(opts.HomeDir), opts.ProjectRoot)
 	g := GlobalSettingsPath(opts.HomeDir)
 	if s := readSettings(g); s != nil {
 		appendResolved(&out, s, ScopeGlobal, g)
@@ -234,11 +234,11 @@ func appendResolved(out *[]ResolvedHook, s *Settings, scope Scope, source string
 	}
 }
 
-func appendPluginHooks(out *[]ResolvedHook, reasonixHomeDir, projectRoot string) {
-	if strings.TrimSpace(reasonixHomeDir) == "" {
+func appendPluginHooks(out *[]ResolvedHook, poseidonixHomeDir, projectRoot string) {
+	if strings.TrimSpace(poseidonixHomeDir) == "" {
 		return
 	}
-	installed, _ := pluginpkg.LoadInstalled(reasonixHomeDir)
+	installed, _ := pluginpkg.LoadInstalled(poseidonixHomeDir)
 	for _, item := range installed {
 		pkg := item.Package
 		events := make([]string, 0, len(pkg.Manifest.Hooks))
@@ -267,13 +267,13 @@ func appendPluginHooks(out *[]ResolvedHook, reasonixHomeDir, projectRoot string)
 					cwd = filepath.Join(pkg.Root, filepath.FromSlash(cwd))
 				}
 				env := cloneEnv(h.Env)
-				env["REASONIX_PLUGIN_ROOT"] = pkg.Root
-				env["REASONIX_PLUGIN_NAME"] = item.Installed.Name
-				env["REASONIX_HOME"] = reasonixHomeDir
-				env["REASONIX_WORKSPACE_ROOT"] = projectRoot
+				env["poseidonix_PLUGIN_ROOT"] = pkg.Root
+				env["poseidonix_PLUGIN_NAME"] = item.Installed.Name
+				env["poseidonix_HOME"] = poseidonixHomeDir
+				env["poseidonix_WORKSPACE_ROOT"] = projectRoot
 				env["CLAUDE_PROJECT_DIR"] = projectRoot
 				if item.Installed.Version != "" {
-					env["REASONIX_PLUGIN_VERSION"] = item.Installed.Version
+					env["poseidonix_PLUGIN_VERSION"] = item.Installed.Version
 				}
 				manifestFile := pluginpkg.NativeManifest
 				if pkg.ManifestKind == "codex" {
@@ -627,11 +627,11 @@ func (c *cappedBuffer) Write(p []byte) (int, error) {
 
 func (c *cappedBuffer) String() string { return c.buf.String() }
 
-func reasonixHome(override string) string {
+func poseidonixHome(override string) string {
 	if override != "" {
 		return filepath.Join(override, SettingsDirname)
 	}
-	if dir := config.ReasonixHomeDir(); dir != "" {
+	if dir := config.poseidonixHomeDir(); dir != "" {
 		return dir
 	}
 	if h, err := os.UserHomeDir(); err == nil {
@@ -641,7 +641,7 @@ func reasonixHome(override string) string {
 }
 
 func legacyGlobalSettingsPath(homeDir string) string {
-	dir := legacyReasonixHome(homeDir)
+	dir := legacyposeidonixHome(homeDir)
 	if dir == "" {
 		return ""
 	}
@@ -649,14 +649,14 @@ func legacyGlobalSettingsPath(homeDir string) string {
 }
 
 func legacyTrustPath(homeDir string) string {
-	dir := legacyReasonixHome(homeDir)
+	dir := legacyposeidonixHome(homeDir)
 	if dir == "" {
 		return ""
 	}
 	return filepath.Join(dir, TrustFilename)
 }
 
-func legacyReasonixHome(override string) string {
+func legacyposeidonixHome(override string) string {
 	if override != "" {
 		return ""
 	}
@@ -668,7 +668,7 @@ func legacyReasonixHome(override string) string {
 		return ""
 	}
 	legacy := filepath.Join(home, SettingsDirname)
-	if sameCleanPath(legacy, reasonixHome("")) {
+	if sameCleanPath(legacy, poseidonixHome("")) {
 		return ""
 	}
 	return legacy

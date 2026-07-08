@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/agent/testutil"
-	"reasonix/internal/event"
-	"reasonix/internal/memorycompiler"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent/testutil"
+	"poseidonix/internal/event"
+	"poseidonix/internal/memorycompiler"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 func echoRegistry() *tool.Registry {

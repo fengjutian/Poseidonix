@@ -9,12 +9,12 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/event"
-	"reasonix/internal/evidence"
-	"reasonix/internal/hook"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/event"
+	"poseidonix/internal/evidence"
+	"poseidonix/internal/hook"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 func TestTurnOrchestratorRunsForegroundUnit(t *testing.T) {

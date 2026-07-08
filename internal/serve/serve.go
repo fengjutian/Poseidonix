@@ -20,15 +20,15 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/boot"
-	"reasonix/internal/config"
-	"reasonix/internal/control"
-	"reasonix/internal/event"
-	"reasonix/internal/jobs"
-	"reasonix/internal/nilutil"
-	"reasonix/internal/provider"
-	"reasonix/internal/store"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/boot"
+	"poseidonix/internal/config"
+	"poseidonix/internal/control"
+	"poseidonix/internal/event"
+	"poseidonix/internal/jobs"
+	"poseidonix/internal/nilutil"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/store"
 )
 
 //go:embed index.html

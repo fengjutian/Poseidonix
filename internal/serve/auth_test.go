@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/config"
+	"poseidonix/internal/config"
 )
 
 func TestGenerateToken(t *testing.T) {

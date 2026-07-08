@@ -21,8 +21,8 @@ import (
 	"strings"
 	"time"
 
-	"reasonix/internal/config"
-	"reasonix/internal/tool"
+	"poseidonix/internal/config"
+	"poseidonix/internal/tool"
 )
 
 // cacheableToolsOf extracts the persistable subset of remote tools so Start()

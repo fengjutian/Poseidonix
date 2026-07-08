@@ -4,8 +4,8 @@ import (
 	"errors"
 	"testing"
 
-	"reasonix/internal/config"
-	"reasonix/internal/event"
+	"poseidonix/internal/config"
+	"poseidonix/internal/event"
 )
 
 var errTestFailure = errors.New("failed")

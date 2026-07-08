@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"testing"
 
-	"reasonix/internal/provider"
+	"poseidonix/internal/provider"
 )
 
 func TestHistoryMessagesReplayCompleteStepsIntoTodoWrite(t *testing.T) {

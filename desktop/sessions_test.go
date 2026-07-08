@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/jobs"
-	"reasonix/internal/store"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/jobs"
+	"poseidonix/internal/store"
 )
 
 func occupyReadFileWithTimeoutSlots(t *testing.T) func() {

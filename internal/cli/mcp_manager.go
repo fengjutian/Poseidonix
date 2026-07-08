@@ -7,9 +7,9 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
-	"reasonix/internal/config"
-	"reasonix/internal/mcpdiag"
-	"reasonix/internal/plugin"
+	"poseidonix/internal/config"
+	"poseidonix/internal/mcpdiag"
+	"poseidonix/internal/plugin"
 )
 
 const (

@@ -7,11 +7,11 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/bot"
-	"reasonix/internal/bot/feishu"
-	"reasonix/internal/bot/qq"
-	"reasonix/internal/bot/weixin"
-	"reasonix/internal/config"
+	"poseidonix/internal/bot"
+	"poseidonix/internal/bot/feishu"
+	"poseidonix/internal/bot/qq"
+	"poseidonix/internal/bot/weixin"
+	"poseidonix/internal/config"
 )
 
 // EnabledPlatforms resolves the requested channel list against the saved config.

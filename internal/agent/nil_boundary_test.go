@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"reasonix/internal/event"
-	"reasonix/internal/tool"
+	"poseidonix/internal/event"
+	"poseidonix/internal/tool"
 )
 
 type typedNilAgentSink struct{}

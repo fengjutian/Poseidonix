@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/netclient"
+	"poseidonix/internal/netclient"
 )
 
 func startCONNECTProxy(t *testing.T) string {

@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"reasonix/internal/sandbox"
+	"poseidonix/internal/sandbox"
 )
 
 func TestMain(m *testing.M) {

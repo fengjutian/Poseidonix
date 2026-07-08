@@ -4,8 +4,8 @@ import (
 	"log/slog"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
 )
 
 func systemPromptFrom(messages []provider.Message) string {

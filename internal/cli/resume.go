@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/i18n"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/i18n"
 )
 
 const resumeListCap = 10

@@ -1,4 +1,4 @@
-// Reasonix site — vanilla interactions
+// poseidonix site — vanilla interactions
 (function () {
   const motionOK = () =>
     document.body.dataset.motion === "rich" &&
@@ -96,7 +96,7 @@
   });
 
   /* language switch */
-  const LANG_KEY = "reasonix-lang";
+  const LANG_KEY = "poseidonix-lang";
   const langBtns = Array.from(document.querySelectorAll(".lang-switch button"));
   const setLang = (l) => {
     document.body.dataset.lang = l;
@@ -145,23 +145,23 @@
 
   /* refresh the published version and immutable desktop download links between rebuilds */
   const desktopAssets = [
-    "Reasonix-darwin-universal.dmg",
-    "Reasonix-darwin-arm64.zip",
-    "Reasonix-darwin-amd64.zip",
-    "Reasonix-windows-amd64-installer.exe",
-    "Reasonix-windows-arm64-installer.exe",
-    "Reasonix-windows-amd64.zip",
-    "Reasonix-linux-amd64.deb",
-    "Reasonix-linux-amd64.tar.gz",
+    "poseidonix-darwin-universal.dmg",
+    "poseidonix-darwin-arm64.zip",
+    "poseidonix-darwin-amd64.zip",
+    "poseidonix-windows-amd64-installer.exe",
+    "poseidonix-windows-arm64-installer.exe",
+    "poseidonix-windows-amd64.zip",
+    "poseidonix-linux-amd64.deb",
+    "poseidonix-linux-amd64.tar.gz",
   ];
-  fetch("https://dl.reasonix.io/latest/latest.json", { cache: "no-cache" })
+  fetch("https://dl.poseidonix.io/latest/latest.json", { cache: "no-cache" })
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
       const rawVersion = String((d && d.version) || "");
       const versionMatch = rawVersion.match(/^v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$/);
       if (!versionMatch) return;
       const v = versionMatch[1];
-      const desktopBase = "https://dl.reasonix.io/desktop-v" + v;
+      const desktopBase = "https://dl.poseidonix.io/desktop-v" + v;
       document.querySelectorAll(".rxv").forEach((e) => { e.textContent = v; });
       desktopAssets.forEach((asset) => {
         document.querySelectorAll('[data-desktop-asset="' + asset + '"]').forEach((a) => {

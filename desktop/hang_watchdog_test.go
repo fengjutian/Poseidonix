@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/config"
+	"poseidonix/internal/config"
 )
 
 func TestHangAgeBucket(t *testing.T) {
@@ -40,7 +40,7 @@ func TestMainThreadHangReportIsStructuredPerformanceReport(t *testing.T) {
 	if r.SchemaVersion != 2 || r.ErrorType != "MacMainThreadHang" || r.TopFrame == "" || r.OccurredAt == "" {
 		t.Fatalf("structured fields missing: %+v", r)
 	}
-	for _, want := range []string{"Reasonix detected", "last heartbeat:", "bucket: s_15_30", "goroutines:"} {
+	for _, want := range []string{"poseidonix detected", "last heartbeat:", "bucket: s_15_30", "goroutines:"} {
 		if !strings.Contains(r.Message, want) {
 			t.Fatalf("hang report message missing %q:\n%s", want, r.Message)
 		}

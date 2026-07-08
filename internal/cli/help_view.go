@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"strings"
 
-	"reasonix/internal/command"
-	"reasonix/internal/i18n"
-	"reasonix/internal/plugin"
-	"reasonix/internal/skill"
+	"poseidonix/internal/command"
+	"poseidonix/internal/i18n"
+	"poseidonix/internal/plugin"
+	"poseidonix/internal/skill"
 )
 
 const helpMaxDynamicItems = 8

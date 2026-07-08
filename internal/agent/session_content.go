@@ -5,8 +5,8 @@ import (
 	"os"
 	"time"
 
-	"reasonix/internal/provider"
-	"reasonix/internal/store"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/store"
 )
 
 // SessionsShareContent reports whether two saved sessions decode to the same

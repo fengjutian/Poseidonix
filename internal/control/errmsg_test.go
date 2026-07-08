@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/i18n"
-	"reasonix/internal/provider"
+	"poseidonix/internal/i18n"
+	"poseidonix/internal/provider"
 )
 
 func TestExplainError(t *testing.T) {

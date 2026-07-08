@@ -6,9 +6,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"reasonix/internal/config"
-	"reasonix/internal/event"
-	"reasonix/internal/provider"
+	"poseidonix/internal/config"
+	"poseidonix/internal/event"
+	"poseidonix/internal/provider"
 )
 
 func TestObserveClassifiesEvents(t *testing.T) {

@@ -10,7 +10,7 @@ package shellsafe
 import (
 	"strings"
 
-	"reasonix/internal/shellparse"
+	"poseidonix/internal/shellparse"
 )
 
 // ReadOnlyCommands holds single-word commands whose base name alone implies a

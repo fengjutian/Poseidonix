@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"reasonix/internal/store"
+	"poseidonix/internal/store"
 )
 
 const (

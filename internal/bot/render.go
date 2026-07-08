@@ -8,10 +8,10 @@ import (
 	"time"
 	"unicode"
 
-	"reasonix/internal/event"
+	"poseidonix/internal/event"
 )
 
-// renderSink 将 Reasonix 事件流渲染为平台消息。
+// renderSink 将 poseidonix 事件流渲染为平台消息。
 type renderSink struct {
 	ctx        context.Context
 	adapter    Adapter

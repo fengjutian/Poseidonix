@@ -1,4 +1,4 @@
-module reasonix
+module poseidonix
 
 go 1.25.0
 

@@ -16,10 +16,10 @@ import (
 
 	"golang.org/x/text/transform"
 
-	fileenc "reasonix/internal/fileutil/encoding"
-	"reasonix/internal/proc"
-	"reasonix/internal/sandbox"
-	"reasonix/internal/tool"
+	fileenc "poseidonix/internal/fileutil/encoding"
+	"poseidonix/internal/proc"
+	"poseidonix/internal/sandbox"
+	"poseidonix/internal/tool"
 )
 
 const (

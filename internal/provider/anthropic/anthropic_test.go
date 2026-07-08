@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/provider"
+	"poseidonix/internal/provider"
 )
 
 // TestBuildRequest covers the protocol conversion: system lift, tool_use /
@@ -435,7 +435,7 @@ func TestStreamSupportsBearerAuthHeaderAndCustomHeaders(t *testing.T) {
 		Extra: map[string]any{
 			"auth_header": true,
 			"headers": map[string]string{
-				"User-Agent":        "Reasonix",
+				"User-Agent":        "poseidonix",
 				"Authorization":     "Bearer wrong",
 				"x-api-key":         "wrong",
 				"anthropic-version": "bad",
@@ -463,8 +463,8 @@ func TestStreamSupportsBearerAuthHeaderAndCustomHeaders(t *testing.T) {
 	if gotVersion != anthropicVersion {
 		t.Fatalf("anthropic-version = %q, want %q", gotVersion, anthropicVersion)
 	}
-	if gotUserAgent != "Reasonix" {
-		t.Fatalf("User-Agent = %q, want Reasonix", gotUserAgent)
+	if gotUserAgent != "poseidonix" {
+		t.Fatalf("User-Agent = %q, want poseidonix", gotUserAgent)
 	}
 }
 

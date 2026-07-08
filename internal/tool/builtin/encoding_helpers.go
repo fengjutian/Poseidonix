@@ -5,7 +5,7 @@ import (
 	"os"
 	"strings"
 
-	fileenc "reasonix/internal/fileutil/encoding"
+	fileenc "poseidonix/internal/fileutil/encoding"
 )
 
 // readFileEncoded reads a file and decodes its encoding to UTF-8.

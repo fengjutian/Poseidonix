@@ -3,8 +3,8 @@ package permission
 import (
 	"strings"
 
-	"reasonix/internal/shellparse"
-	"reasonix/internal/shellsafe"
+	"poseidonix/internal/shellparse"
+	"poseidonix/internal/shellsafe"
 )
 
 // isReadOnlyBashSubject returns true when a bash command is a known read-only

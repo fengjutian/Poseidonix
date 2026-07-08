@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/config"
-	"reasonix/internal/event"
-	"reasonix/internal/hook"
-	"reasonix/internal/memory"
-	"reasonix/internal/skill"
+	"poseidonix/internal/config"
+	"poseidonix/internal/event"
+	"poseidonix/internal/hook"
+	"poseidonix/internal/memory"
+	"poseidonix/internal/skill"
 )
 
 func labelsOf(items []SlashItem) []string {
@@ -305,7 +305,7 @@ func TestManagementMigrateEmitsProgress(t *testing.T) {
 
 func TestManagementMigrateFromImportsExplicitSessions(t *testing.T) {
 	home := isolateControlConfigHome(t)
-	legacySessions := filepath.Join(home, "Old Reasonix", "sessions")
+	legacySessions := filepath.Join(home, "Old poseidonix", "sessions")
 	if err := os.MkdirAll(legacySessions, 0o755); err != nil {
 		t.Fatal(err)
 	}

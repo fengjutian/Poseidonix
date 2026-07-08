@@ -7,8 +7,8 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/retrieval"
-	"reasonix/internal/tool"
+	"poseidonix/internal/retrieval"
+	"poseidonix/internal/tool"
 )
 
 const (

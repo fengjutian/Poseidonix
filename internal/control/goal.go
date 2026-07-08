@@ -10,8 +10,8 @@ import (
 	"sync"
 	"unicode"
 
-	"reasonix/internal/evidence"
-	"reasonix/internal/store"
+	"poseidonix/internal/evidence"
+	"poseidonix/internal/store"
 )
 
 const (

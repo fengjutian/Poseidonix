@@ -12,9 +12,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/provider"
-	"reasonix/internal/textutil"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/textutil"
 )
 
 // ---- list_sessions tool -----------------------------------------------------

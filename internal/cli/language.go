@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"reasonix/internal/config"
-	"reasonix/internal/i18n"
+	"poseidonix/internal/config"
+	"poseidonix/internal/i18n"
 )
 
 func (m *chatTUI) runLanguageSubcommand(input string) {

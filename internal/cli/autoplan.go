@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"reasonix/internal/config"
+	"poseidonix/internal/config"
 )
 
 func (m *chatTUI) runAutoPlanCommand(input string) {

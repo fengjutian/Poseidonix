@@ -9,7 +9,7 @@ import (
 	"os"
 	"strings"
 
-	"reasonix/internal/winsandbox"
+	"poseidonix/internal/winsandbox"
 )
 
 type windowsSandboxPayload struct {
@@ -17,7 +17,7 @@ type windowsSandboxPayload struct {
 	Writable bool `json:"writable"`
 }
 
-// Command wraps the shell invocation in Reasonix's hidden Windows sandbox
+// Command wraps the shell invocation in poseidonix's hidden Windows sandbox
 // helper. The helper applies the native Windows sandbox backend and a Job
 // Object before starting the requested command.
 func Command(spec Spec, sh Shell, command string) ([]string, bool) {
@@ -51,7 +51,7 @@ func windowsSandboxCommand(spec Spec, args []string, writable bool) ([]string, b
 	return out, true
 }
 
-// Available reports whether Reasonix can reach its bundled Windows sandbox
+// Available reports whether poseidonix can reach its bundled Windows sandbox
 // helper and the native Windows sandbox backend is available. The helper is
 // this same executable relaunched with WindowsHelperCommand, so the entry
 // point must have registered its dispatch route (RegisterHelperDispatch);
@@ -91,7 +91,7 @@ func decodeWindowsSandboxPayload(s string) (windowsSandboxPayload, error) {
 // CommandArgs on native Windows.
 func RunWindowsSandboxHelper(args []string, stdin *os.File, stdout *os.File, stderr *os.File) int {
 	if len(args) < 3 || args[1] != "--" {
-		fmt.Fprintln(stderr, "usage: reasonix "+WindowsHelperCommand+" <payload> -- <command> [args...]")
+		fmt.Fprintln(stderr, "usage: poseidonix "+WindowsHelperCommand+" <payload> -- <command> [args...]")
 		return 2
 	}
 	payload, err := decodeWindowsSandboxPayload(args[0])
@@ -122,7 +122,7 @@ func convertWindowsSandboxSpec(spec Spec, writable bool) winsandbox.Spec {
 		ForbidReadRoots: append([]string(nil), spec.ForbidReadRoots...),
 		Network:         spec.Network,
 		Writable:        writable,
-		TempPrefix:      "reasonix-sandbox-",
+		TempPrefix:      "poseidonix-sandbox-",
 		LockWait:        spec.WindowsLockWait,
 	}
 }

@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/skill"
-	"reasonix/internal/tool"
+	"poseidonix/internal/skill"
+	"poseidonix/internal/tool"
 )
 
 type capabilityRecordingRunner struct {

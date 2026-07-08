@@ -3,9 +3,9 @@ package main
 import (
 	"testing"
 
-	"reasonix/internal/config"
-	"reasonix/internal/event"
-	"reasonix/internal/notify"
+	"poseidonix/internal/config"
+	"poseidonix/internal/event"
+	"poseidonix/internal/notify"
 )
 
 type desktopRecordSink struct {

@@ -6,8 +6,8 @@ import (
 	"sort"
 	"strings"
 
-	"reasonix/internal/shellparse"
-	"reasonix/internal/shellsafe"
+	"poseidonix/internal/shellparse"
+	"poseidonix/internal/shellsafe"
 )
 
 // Marker is the model-facing plan-mode instruction block. It rides in the user

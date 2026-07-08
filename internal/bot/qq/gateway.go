@@ -16,8 +16,8 @@ import (
 	"sync"
 	"time"
 
-	"reasonix/internal/bot"
-	"reasonix/internal/textutil"
+	"poseidonix/internal/bot"
+	"poseidonix/internal/textutil"
 
 	"golang.org/x/net/websocket"
 )
@@ -263,8 +263,8 @@ func (a *adapter) connectGateway(ctx context.Context, token string) error {
 		Shard:   [2]int{0, 1},
 		Properties: properties{
 			OS:      "linux",
-			Browser: "reasonix",
-			Device:  "reasonix-bot",
+			Browser: "poseidonix",
+			Device:  "poseidonix-bot",
 		},
 	}
 	identifyJSON, _ := json.Marshal(identify)

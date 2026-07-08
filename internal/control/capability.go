@@ -3,8 +3,8 @@ package control
 import (
 	"strings"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/capability"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/capability"
 )
 
 func (c *Controller) withCapabilityRoute(composed, routeInput string) string {

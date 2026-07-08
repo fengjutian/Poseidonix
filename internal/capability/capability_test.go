@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/skill"
-	"reasonix/internal/tool"
+	"poseidonix/internal/skill"
+	"poseidonix/internal/tool"
 )
 
 func TestRoutePrefersReviewSkillForReviewRequest(t *testing.T) {

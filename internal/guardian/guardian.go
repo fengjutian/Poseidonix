@@ -10,11 +10,11 @@ import (
 	"sync/atomic"
 	"time"
 
-	"reasonix/internal/agent"
-	"reasonix/internal/event"
-	"reasonix/internal/nilutil"
-	"reasonix/internal/provider"
-	"reasonix/internal/tool"
+	"poseidonix/internal/agent"
+	"poseidonix/internal/event"
+	"poseidonix/internal/nilutil"
+	"poseidonix/internal/provider"
+	"poseidonix/internal/tool"
 )
 
 // PolicyPrompt returns the guardian safety policy as a string. The policy is

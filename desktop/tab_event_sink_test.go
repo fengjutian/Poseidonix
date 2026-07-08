@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/event"
+	"poseidonix/internal/event"
 )
 
 type closeTrackingSink struct {

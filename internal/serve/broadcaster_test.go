@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"reasonix/internal/event"
-	"reasonix/internal/eventwire"
+	"poseidonix/internal/event"
+	"poseidonix/internal/eventwire"
 )
 
 func TestBroadcasterFanOut(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"reasonix/internal/bot"
-	"reasonix/internal/event"
+	"poseidonix/internal/bot"
+	"poseidonix/internal/event"
 )
 
 type desktopForwardTestAdapter struct {

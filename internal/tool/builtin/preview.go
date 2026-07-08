@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"os"
 
-	"reasonix/internal/diff"
-	fileenc "reasonix/internal/fileutil/encoding"
+	"poseidonix/internal/diff"
+	fileenc "poseidonix/internal/fileutil/encoding"
 )
 
 // preview.go gives the file-writing built-ins the optional tool.Previewer
